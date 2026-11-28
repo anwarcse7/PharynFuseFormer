@@ -1,0 +1,16 @@
+[run]
+parallel = True
+source = .
+omit =
+    tests/*
+    .venv/*
+    # OpenCV loader shims are exec-compiled with relative names; they are not project files.
+    */config.py
+    */config-3*.py
+
+[report]
+omit =
+    tests/*
+    .venv/*
+    */config.py
+    */config-3*.py

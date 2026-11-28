@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the original article when using this reconstruction."
+title: "PharynFuseFormer research implementation"
+authors:
+  - family-names: Hossain
+    given-names: Md Anwar
+preferred-citation:
+  type: article
+  title: "PharynFuseFormer supports image based pharyngitis screening from throat photographs using transformer CNN feature fusion"
+  journal: "Discover Computing"
+  volume: 29
+  year: 2026
+  doi: "10.1007/s10791-026-10220-y"
+  authors:
+    - {family-names: Hossain, given-names: Md Anwar}
+    - {family-names: Rahman, given-names: Md Abedur}
+    - {family-names: Hossain, given-names: Md Sahid}
+    - {family-names: Karmakar, given-names: Chandan}
+    - {family-names: Rahman, given-names: Md Sharifur}
+    - {family-names: Shekhor, given-names: Kallol Chakraborty}
+    - {family-names: Naik, given-names: Nithesh}
+    - {family-names: Basit, given-names: Abdul}

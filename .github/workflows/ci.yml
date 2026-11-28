@@ -1,0 +1,28 @@
+name: CPU verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install torch==2.2.2 torchvision==0.17.2 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r requirements.txt coverage==7.6.1
+      - name: Include CLI subprocesses in coverage
+        run: python -c "import site,pathlib; (pathlib.Path(site.getsitepackages()[0])/'cov_start.pth').write_text('import coverage; coverage.process_startup()\n')"
+      - run: python -m unittest discover -v -s tests
+        env:
+          COVERAGE_PROCESS_START: .coveragerc
+      - run: python -m coverage combine
+      - run: python -m coverage report --fail-under=80
